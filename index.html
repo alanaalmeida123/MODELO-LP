@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPS Modular TekSea – Energia sob medida para operações críticas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: backgroundMove 20s linear infinite;
+        }
+
+        @keyframes backgroundMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .hero-text h2 {
+            font-size: 1.5rem;
+            color: #4a4a4a;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            animation: slideInLeft 1s ease-out 0.2s both;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: slideInRight 1s ease-out;
+        }
+
+        .ups-visual {
+            width: 400px;
+            height: 500px;
+            background: linear-gradient(145deg, #e0e0e0, #ffffff);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            position: relative;
+            transform: perspective(1000px) rotateY(-15deg);
+            transition: transform 0.3s ease;
+        }
+
+        .ups-visual:hover {
+            transform: perspective(1000px) rotateY(0deg) scale(1.05);
+        }
+
+        .ups-screen {
+            position: absolute;
+            top: 60px;
+            left: 50px;
+            right: 50px;
+            height: 120px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .screen-content {
+            padding: 15px;
+            color: #00ff88;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            animation: screenFlicker 3s ease-in-out infinite;
+        }
+
+        @keyframes screenFlicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .ups-modules {
+            position: absolute;
+            bottom: 80px;
+            left: 50px;
+            right: 50px;
+            height: 200px;
+            background: #2a2a2a;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 15px;
+        }
+
+        .module {
+            background: #4CAF50;
+            border-radius: 5px;
+            position: relative;
+            animation: moduleGlow 2s ease-in-out infinite alternate;
+        }
+
+        .module:nth-child(2) { animation-delay: 0.3s; }
+        .module:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes moduleGlow {
+            0% { box-shadow: 0 0 10px rgba(76, 175, 80, 0.5); }
+            100% { box-shadow: 0 0 20px rgba(76, 175, 80, 0.8); }
+        }
+
+        .warning-symbol {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 30px;
+            height: 30px;
+            background: #FFD700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a1a;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Introduction Section */
+        .introduction {
+            padding: 6rem 2rem;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .introduction .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .introduction h3 {
+            font-size: 2.5rem;
+            color: #1a1a1a;
+            margin-bottom: 2rem;
+        }
+
+        .introduction p {
+            font-size: 1.2rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 6rem 2rem;
+            background: #fff;
+        }
+
+        .benefits .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefits h3 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: #1a1a1a;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #FFD700;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .benefit-card h4 {
+            color: #FF8C00;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .benefit-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Applications Section */
+        .applications {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+        }
+
+        .applications .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .applications h3 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .app-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .app-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .app-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            padding: 6rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .why-choose .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .why-choose h3 {
+            font-size: 2.5rem;
+            color: #1a1a1a;
+            margin-bottom: 2rem;
+        }
+
+        .why-choose p {
+            font-size: 1.2rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .standards {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .standard-badge {
+            background: #FFD700;
+            color: #1a1a1a;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #FF8C00 0%, #FFD700 100%);
+            text-align: center;
+        }
+
+        .cta-section h3 {
+            font-size: 2.5rem;
+            color: #1a1a1a;
+            margin-bottom: 2rem;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #1a1a1a;
+            color: white;
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            background: #333;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #FFD700;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .ups-visual {
+                width: 300px;
+                height: 400px;
+            }
+
+            .benefits-grid,
+            .app-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .standards {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>UPS Modular TekSea</h1>
+                <h2>Energia sob medida para operações críticas</h2>
+                <p style="font-size: 1.1rem; color: #4a4a4a; margin-bottom: 2rem; animation: slideInLeft 1s ease-out 0.4s both;">
+                    Escalabilidade, eficiência e confiabilidade em um sistema inteligente
+                </p>
+            </div>
+            <div class="hero-visual">
+                <div class="ups-visual">
+                    <div class="ups-screen">
+                        <div class="screen-content">
+                            > Sistema Online<br>
+                            > Eficiência: 98%<br>
+                            > Status: NORMAL<br>
+                            > Módulos: 3/8 Ativos
+                        </div>
+                    </div>
+                    <div class="ups-modules">
+                        <div class="module"></div>
+                        <div class="module"></div>
+                        <div class="module"></div>
+                    </div>
+                    <div class="warning-symbol">⚡</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="introduction">
+        <div class="container">
+            <h3>Tecnologia de Ponta para Ambientes Críticos</h3>
+            <p>
+                O <strong>UPS Modular TekSea</strong> foi desenvolvido para atender às demandas de <strong>ambientes críticos</strong>, 
+                oferecendo <strong>flexibilidade máxima, redundância e escalabilidade</strong>. Com topologia de 
+                <strong>dupla conversão online (VFI-SS-111 – IEC 62040-3)</strong>, garante <strong>isolação completa, 
+                confiabilidade e eficiência de até 98%</strong> em modo ECO.
+            </p>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div class="container">
+            <h3>Principais Benefícios</h3>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h4>🔧 Sistema Modular e Paralelizável</h4>
+                    <p>Permite expansão e redundância total sem interrupção</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>📈 Escalável até 120kVA</h4>
+                    <p>Crescimento sob demanda, de acordo com sua operação</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>🔄 Módulos Hot-Swap</h4>
+                    <p>Substituição rápida e segura, sem parar o sistema</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>⚡ Alta Eficiência Energética</h4>
+                    <p>Até 96% em operação normal e 98% em ECO Mode</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>⚖️ Fator de Potência Unitário</h4>
+                    <p>Maior aproveitamento da energia entregue</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>📊 Monitoramento Digital Avançado</h4>
+                    <p>Display touchscreen de 7'' e 100.000 registros históricos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications -->
+    <section class="applications">
+        <div class="container">
+            <h3>Aplicações do UPS Modular TekSea</h3>
+            <p style="text-align: center; margin-bottom: 3rem; font-size: 1.2rem;">
+                O sistema foi projetado para <strong>setores que exigem energia confiável e contínua</strong>:
+            </p>
+            <div class="app-grid">
+                <div class="app-card">
+                    <span class="app-icon">🏢</span>
+                    <h4>Data Centers e Telecomunicações</h4>
+                    <p>Continuidade de operação 24/7</p>
+                </div>
+                <div class="app-card">
+                    <span class="app-icon">🏭</span>
+                    <h4>Indústrias e Processos Críticos</h4>
+                    <p>Proteção contra falhas e instabilidades</p>
+                </div>
+                <div class="app-card">
+                    <span class="app-icon">🏥</span>
+                    <h4>Hospitais e Laboratórios</h4>
+                    <p>Energia limpa e estável para equipamentos sensíveis</p>
+                </div>
+                <div class="app-card">
+                    <span class="app-icon">🛢️</span>
+                    <h4>Ambientes Offshore e Petroquímicos</h4>
+                    <p>Robustez em condições extremas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose -->
+    <section class="why-choose">
+        <div class="container">
+            <h3>Por que escolher a TekSea?</h3>
+            <p>
+                A TekSea é especialista em <strong>soluções de energia para ambientes extremos</strong>. 
+                Com corpo técnico altamente capacitado, desenvolvemos equipamentos com <strong>tecnologia nacional</strong>, 
+                atendendo às normas internacionais mais rigorosas.
+            </p>
+            <div class="standards">
+                <div class="standard-badge">IEC 62040-1</div>
+                <div class="standard-badge">IEC 62040-2</div>
+                <div class="standard-badge">IEC 62040-3</div>
+                <div class="standard-badge">IEC 61000</div>
+            </div>
+            <p>
+                Mais do que um fornecedor, a TekSea é seu <strong>parceiro estratégico em energia confiável</strong>.
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h3>Transforme sua Gestão de Energia</h3>
+            <p>
+                Descubra como o <strong>UPS Modular TekSea</strong> pode transformar a gestão de energia da sua operação. 
+                Baixe agora o <strong>catálogo técnico completo</strong> e confira todas as especificações e diferenciais.
+            </p>
+            <a href="#" class="cta-button">📥 Baixar Catálogo Completo</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>🔒 Normas Atendidas</h4>
+                <p>IEC 62040-1, IEC 62040-2, IEC 62040-3</p>
+            </div>
+            <div class="footer-section">
+                <h4>⚙️ Capacidade</h4>
+                <p>Escalável até 120kVA</p>
+            </div>
+            <div class="footer-section">
+                <h4>🌐 Protocolos de Comunicação</h4>
+                <p>Modbus, DNP3, SNMP, MMS IEC 61850</p>
+            </div>
+            <div class="footer-section">
+                <h4>📍 Endereços TekSea</h4>
+                <p>Blumenau – SC<br>Campinas – SP</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 TekSea Sistemas de Energia Ltda. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
